@@ -527,22 +527,58 @@ body {
 /* ==========================================================================
    Auth Screen Responsiveness
    ========================================================================== */
+.auth-page-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 2.5vh, 2rem) clamp(0.75rem, 3vw, 2rem);
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
 .auth-container-card {
   display: flex;
   flex-direction: row;
   width: 100%;
   max-width: 1040px;
-  min-height: 680px;
+  min-height: clamp(500px, 82dvh, 660px);
+  margin: auto 0;
+  box-sizing: border-box;
 }
 
 .auth-form-side {
   flex: 0 0 46%;
-  padding: 3.5rem 4rem;
+  padding: clamp(1.75rem, 4vh, 3.25rem) clamp(1.75rem, 3.5vw, 3.75rem);
+  box-sizing: border-box;
 }
 
 .auth-panel-side {
   flex: 1;
   display: block;
+}
+
+.auth-theme-toggle {
+  top: clamp(14px, 2.2vh, 24px);
+  right: clamp(14px, 2.2vw, 24px);
+}
+
+.auth-slogan-wrap {
+  bottom: clamp(16px, 2.5vh, 32px);
+  right: clamp(16px, 2.5vw, 32px);
+}
+
+@media (max-height: 760px) and (min-width: 901px) {
+  .auth-container-card {
+    min-height: clamp(460px, 86dvh, 580px);
+  }
+
+  .auth-form-side {
+    padding: 1.5rem clamp(1.75rem, 3vw, 3rem);
+  }
 }
 
 @media (max-width: 900px) {
@@ -554,7 +590,7 @@ body {
 
   .auth-form-side {
     flex: 1 1 100%;
-    padding: 2.5rem 2rem;
+    padding: 2.25rem 2rem;
   }
 
   .auth-panel-side {
@@ -563,8 +599,12 @@ body {
 }
 
 @media (max-width: 480px) {
+  .auth-page-shell {
+    padding: 0.75rem;
+  }
+
   .auth-form-side {
-    padding: 2rem 1.25rem;
+    padding: 1.75rem 1.25rem;
   }
 }
 

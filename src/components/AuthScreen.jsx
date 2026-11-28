@@ -557,17 +557,11 @@ export default function AuthScreen({
   return (
     <div
       ref={rootRef}
+      className="auth-page-shell"
       onMouseMove={handlePageMouseMove}
       style={{
-        minHeight: "100vh",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: "2rem",
         background: t.pageBg,
         transition: "background 0.4s ease",
-        position: "relative",
-        overflow: "hidden",
         fontFamily:
           "Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
       }}
@@ -576,7 +570,7 @@ export default function AuthScreen({
       <canvas
         ref={bgCanvasRef}
         style={{
-          position: "absolute",
+          position: "fixed",
           inset: 0,
           width: "100%",
           height: "100%",
@@ -605,13 +599,12 @@ export default function AuthScreen({
       >
         {/* Theme Toggle Button (Circular Icon) */}
         <button
+          className="auth-theme-toggle"
           onClick={() =>
             setTheme((cur) => (cur === "light" ? "dark" : "light"))
           }
           style={{
             position: "absolute",
-            top: 24,
-            right: 24,
             border: `1.5px solid ${t.inputBorder}`,
             background: t.cardBg,
             color: t.text,
@@ -1061,10 +1054,9 @@ export default function AuthScreen({
           />
           {/* Slogan overlay - Glassmorphic tech metadata widget */}
           <div
+            className="auth-slogan-wrap"
             style={{
               position: "absolute",
-              bottom: 32,
-              right: 32,
               zIndex: 3,
               pointerEvents: "none",
               fontFamily: "Inter, system-ui, sans-serif",
